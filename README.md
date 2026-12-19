@@ -41,7 +41,7 @@ make setup      # Python 3.12 virtual environment with pinned packages
 make data       # rebuild the private datasets from their public sources
 make all        # analyse, draw figures, export the terminal's data, run tests and the parity check
 make desk       # optional: market prices from Yahoo Finance for your own research (stays on your machine)
-make serve      # open http://127.0.0.1:8761
+make open       # refresh market prices if older than 6 hours, then open the terminal at http://127.0.0.1:8761
 ```
 
 Without `make data` the terminal runs on the published results (`web/data.public.json`).

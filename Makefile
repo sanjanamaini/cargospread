@@ -2,7 +2,7 @@
 PY := .venv/bin/python
 export PYTHONPATH := src
 
-.PHONY: all data desk maersk serve public setup fetch stage distances analysis figures web test notebook clean
+.PHONY: all data desk maersk serve open public setup fetch stage distances analysis figures web test notebook clean
 
 # from the committed data in data/processed/ and data/manual/
 all: analysis figures web test
@@ -18,7 +18,11 @@ desk:
 maersk:
 	$(PY) -m cargospread.maersk_ir
 
-# the terminal on http://127.0.0.1:8761
+# refresh market prices if older than 6 hours, then open the terminal
+open:
+	$(PY) tools/open_terminal.py
+
+# the terminal on http://127.0.0.1:8761, as it is
 serve:
 	cd web && python3 -m http.server 8761
 

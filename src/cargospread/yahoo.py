@@ -54,7 +54,8 @@ def main():
         time.sleep(0.8)
     df = pd.DataFrame(closes).sort_index()
     df.to_csv(YAHOO_DIR / "prices.csv")
-    (YAHOO_DIR / "meta.json").write_text(json.dumps({"fetched": time.strftime("%Y-%m-%d"), "source": "Yahoo Finance chart API",
+    (YAHOO_DIR / "meta.json").write_text(json.dumps({"fetched": time.strftime("%Y-%m-%d"), "fetched_at": time.time(),
+                                                     "source": "Yahoo Finance chart API",
                                                      "use": "own research only, never published", "tickers": meta}, indent=1))
     print("yahoo:", df.shape, df.index.min().date(), df.index.max().date())
 
