@@ -1,0 +1,208 @@
+[
+ {
+  "carton": {
+   "length_mm": 400,
+   "width_mm": 300,
+   "height_mm": 250,
+   "gross_kg": 7.0,
+   "upright_only": true,
+   "max_layers": null
+  },
+  "container": "40DRY",
+  "fit": {
+   "max_cartons": 1890,
+   "by_space": 1890,
+   "by_weight": 4114,
+   "binding": "space",
+   "naive_volume_ratio": 2255
+  },
+  "economics_input": {
+   "price": 13.0,
+   "cogs": 10.9,
+   "truck": 250,
+   "local": 40,
+   "insurance_pct": 0.002,
+   "all_in": 5609,
+   "fuel": 297,
+   "emergency": 3000,
+   "cartons_loaded": 1323
+  },
+  "margin_per_carton": -2.38480574,
+  "lcl_break_even": 142.32804233
+ },
+ {
+  "carton": {
+   "length_mm": 400,
+   "width_mm": 300,
+   "height_mm": 250,
+   "gross_kg": 7.0,
+   "upright_only": true,
+   "max_layers": 6
+  },
+  "container": "20DRY",
+  "fit": {
+   "max_cartons": 606,
+   "by_space": 606,
+   "by_weight": 4028,
+   "binding": "space",
+   "naive_volume_ratio": 1105
+  },
+  "economics_input": {
+   "price": 13.0,
+   "cogs": 10.9,
+   "truck": 250,
+   "local": 40,
+   "insurance_pct": 0.002,
+   "all_in": 5609,
+   "fuel": 297,
+   "emergency": 3000,
+   "cartons_loaded": 424
+  },
+  "margin_per_carton": -11.83873585,
+  "lcl_break_even": 444.10377358
+ },
+ {
+  "carton": {
+   "length_mm": 610,
+   "width_mm": 380,
+   "height_mm": 290,
+   "gross_kg": 5.0,
+   "upright_only": false,
+   "max_layers": null
+  },
+  "container": "40HDRY",
+  "fit": {
+   "max_cartons": 1096,
+   "by_space": 1096,
+   "by_weight": 5724,
+   "binding": "space",
+   "naive_volume_ratio": 1134
+  },
+  "economics_input": {
+   "price": 13.0,
+   "cogs": 10.9,
+   "truck": 250,
+   "local": 40,
+   "insurance_pct": 0.002,
+   "all_in": 5609,
+   "fuel": 297,
+   "emergency": 3000,
+   "cartons_loaded": 767
+  },
+  "margin_per_carton": -5.61700391,
+  "lcl_break_even": 109.56321844
+ },
+ {
+  "carton": {
+   "length_mm": 400,
+   "width_mm": 300,
+   "height_mm": 250,
+   "gross_kg": 40.0,
+   "upright_only": true,
+   "max_layers": null
+  },
+  "container": "20DRY",
+  "fit": {
+   "max_cartons": 705,
+   "by_space": 909,
+   "by_weight": 705,
+   "binding": "weight",
+   "naive_volume_ratio": 1105
+  },
+  "economics_input": {
+   "price": 13.0,
+   "cogs": 10.9,
+   "truck": 250,
+   "local": 40,
+   "insurance_pct": 0.002,
+   "all_in": 5609,
+   "fuel": 297,
+   "emergency": 3000,
+   "cartons_loaded": 493
+  },
+  "margin_per_carton": -9.89151724,
+  "lcl_break_even": 286.46044625
+ },
+ {
+  "carton": {
+   "length_mm": 455,
+   "width_mm": 355,
+   "height_mm": 228,
+   "gross_kg": 9.5,
+   "upright_only": true,
+   "max_layers": 8
+  },
+  "container": "40DRY",
+  "fit": {
+   "max_cartons": 1344,
+   "by_space": 1344,
+   "by_weight": 3031,
+   "binding": "space",
+   "naive_volume_ratio": 1837
+  },
+  "economics_input": {
+   "price": 13.0,
+   "cogs": 10.9,
+   "truck": 250,
+   "local": 40,
+   "insurance_pct": 0.002,
+   "all_in": 5609,
+   "fuel": 297,
+   "emergency": 3000,
+   "cartons_loaded": 940
+  },
+  "margin_per_carton": -4.20153191,
+  "lcl_break_even": 163.18082498
+ },
+ {
+  "chain_route": "gulf",
+  "brent": [
+   60,
+   85,
+   110
+  ],
+  "charge": [
+   93.16115213,
+   136.72561755,
+   180.29008298
+  ],
+  "trader_min_at_85": 141.64428555,
+  "barrels_per_container": 1.74257862,
+  "supplier_max": 1831.36
+ },
+ {
+  "chain_route": "us",
+  "brent": [
+   60,
+   85,
+   110
+  ],
+  "charge": [
+   432.03592957,
+   645.88508734,
+   859.73424511
+  ],
+  "trader_min_at_85": 677.0981932,
+  "barrels_per_container": 8.55396631,
+  "supplier_max": 1831.36
+ },
+ {
+  "q5_estimate": [
+   {
+    "nm": 1194.1,
+    "vlsfo": 600.0,
+    "usd": 118.31548794
+   },
+   {
+    "nm": 6398.7,
+    "vlsfo": 600.0,
+    "usd": 634.00495158
+   },
+   {
+    "nm": 8188.1,
+    "vlsfo": 600.0,
+    "usd": 811.30478754
+   }
+  ]
+ }
+]

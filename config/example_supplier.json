@@ -1,0 +1,14 @@
+{
+  "_note": "A made-up biscuit exporter. Every value marked illustrative is an assumption for the worked example, not data; replace it with your own on the tool page.",
+  "carton": {"length_mm": 400, "width_mm": 300, "height_mm": 250, "gross_kg": 7.0, "upright_only": true, "max_layers": null, "_status": "illustrative"},
+  "net_kg_per_carton": {"value": 6.0, "_status": "illustrative"},
+  "fob_usd_per_kg": {"source": "data/processed/biscuit_price_reference.csv", "_status": "median export price 2019-2024, derived from UN Comtrade"},
+  "cogs_share_of_fob": {"value": 0.88, "_status": "illustrative (12% gross margin on the FOB value)"},
+  "truck_usd_per_container": {"value": 250, "_status": "illustrative (factory to JNPT)"},
+  "local_usd_per_container": {"value": 0, "_status": "left out; add your origin charges on the page"},
+  "insurance_pct_of_cif": {"value": 0.002, "_status": "illustrative"},
+  "price_rule": "CIF price per carton agreed on 2025 terms = FOB value + 2025 all-in ocean rate, truck and local charges shared over a full container + insurance",
+  "min_margin_pct_of_price": {"value": 0.05, "_status": "illustrative (the lowest margin the supplier accepts)"},
+  "containers_per_quarter": {"value": 20, "_status": "illustrative"},
+  "container": "40DRY"
+}

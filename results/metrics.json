@@ -1,0 +1,880 @@
+{
+ "data": {
+  "fuel_quarters": 16,
+  "notices_with_route_charges": 15,
+  "first_effective": "2023-01-01",
+  "last_effective": "2027-01-01",
+  "brent_last_date": "2026-12-15"
+ },
+ "q1_charge_formula": {
+  "gulf": {
+   "route": "gulf",
+   "all": {
+    "n": 15,
+    "intercept": 10.164535,
+    "slope": 0.217182,
+    "r2": 0.90573,
+    "max_abs_error": 14.01627,
+    "formula_holds": false
+   },
+   "BAF": {
+    "n": 11,
+    "intercept": -58.095405,
+    "slope": 0.343251,
+    "r2": 0.991385,
+    "max_abs_error": 3.378407,
+    "ratio_min": 0.214499,
+    "ratio_max": 0.255287,
+    "ratio_median": 0.23985,
+    "resid_sd": 1.849226
+   },
+   "FFF": {
+    "n": 4,
+    "intercept": 0.742107,
+    "slope": 0.219688,
+    "r2": 0.999997,
+    "max_abs_error": 0.078158,
+    "ratio_min": 0.220506,
+    "ratio_max": 0.22136,
+    "ratio_median": 0.220717,
+    "resid_sd": 0.078071
+   }
+  },
+  "us": {
+   "route": "us",
+   "all": {
+    "n": 15,
+    "intercept": 262.470964,
+    "slope": 0.784151,
+    "r2": 0.672162,
+    "max_abs_error": 153.086132,
+    "formula_holds": false
+   },
+   "BAF": {
+    "n": 11,
+    "intercept": 1.707123,
+    "slope": 1.298326,
+    "r2": 0.999031,
+    "max_abs_error": 6.630802,
+    "ratio_min": 1.299303,
+    "ratio_max": 1.313348,
+    "ratio_median": 1.300345,
+    "resid_sd": 2.336582
+   },
+   "FFF": {
+    "n": 4,
+    "intercept": -21.630488,
+    "slope": 1.078404,
+    "r2": 0.997234,
+    "max_abs_error": 12.53393,
+    "ratio_min": 1.032984,
+    "ratio_max": 1.065573,
+    "ratio_median": 1.04164,
+    "resid_sd": 11.994627
+   }
+  },
+  "europe_n": {
+   "route": "europe_n",
+   "all": {
+    "n": 15,
+    "intercept": 120.109505,
+    "slope": 0.514494,
+    "r2": 0.814602,
+    "max_abs_error": 68.560875,
+    "formula_holds": false
+   },
+   "BAF": {
+    "n": 11,
+    "intercept": 1.276852,
+    "slope": 0.748417,
+    "r2": 0.998745,
+    "max_abs_error": 4.299213,
+    "ratio_min": 0.74922,
+    "ratio_max": 0.758463,
+    "ratio_median": 0.750093,
+    "resid_sd": 1.533055
+   },
+   "FFF": {
+    "n": 4,
+    "intercept": -6.37493,
+    "slope": 0.645165,
+    "r2": 0.999214,
+    "max_abs_error": 3.911487,
+    "ratio_min": 0.631489,
+    "ratio_max": 0.641807,
+    "ratio_median": 0.634274,
+    "resid_sd": 3.822396
+   }
+  },
+  "med": {
+   "route": "med",
+   "all": {
+    "n": 15,
+    "intercept": 388.801127,
+    "slope": -0.012702,
+    "r2": 0.000264,
+    "max_abs_error": 218.235237,
+    "formula_holds": false
+   },
+   "BAF": {
+    "n": 11,
+    "intercept": 1.276852,
+    "slope": 0.748417,
+    "r2": 0.998745,
+    "max_abs_error": 4.299213,
+    "ratio_min": 0.74922,
+    "ratio_max": 0.758463,
+    "ratio_median": 0.750093,
+    "resid_sd": 1.533055
+   },
+   "FFF": {
+    "n": 4,
+    "intercept": -10.531991,
+    "slope": 0.398345,
+    "r2": 0.995438,
+    "max_abs_error": 6.099022,
+    "ratio_min": 0.376235,
+    "ratio_max": 0.391737,
+    "ratio_median": 0.380615,
+    "resid_sd": 5.694701
+   }
+  },
+  "fareast": {
+   "route": "fareast",
+   "all": {
+    "n": 15,
+    "intercept": -117.372185,
+    "slope": 0.980514,
+    "r2": 0.947715,
+    "max_abs_error": 63.711006,
+    "formula_holds": false
+   },
+   "BAF": {
+    "n": 11,
+    "intercept": 1.276852,
+    "slope": 0.748417,
+    "r2": 0.998745,
+    "max_abs_error": 4.299213,
+    "ratio_min": 0.74922,
+    "ratio_max": 0.758463,
+    "ratio_median": 0.750093,
+    "resid_sd": 1.533055
+   },
+   "FFF": {
+    "n": 4,
+    "intercept": -2.241674,
+    "slope": 0.862849,
+    "r2": 0.99998,
+    "max_abs_error": 0.807044,
+    "ratio_min": 0.858056,
+    "ratio_max": 0.861081,
+    "ratio_median": 0.859284,
+    "resid_sd": 0.810418
+   }
+  },
+  "s_africa": {
+   "route": "s_africa",
+   "all": {
+    "n": 15,
+    "intercept": 143.805195,
+    "slope": 0.718868,
+    "r2": 0.863711,
+    "max_abs_error": 79.813322,
+    "formula_holds": false
+   },
+   "BAF": {
+    "n": 11,
+    "intercept": 1.918979,
+    "slope": 0.997452,
+    "r2": 0.998885,
+    "max_abs_error": 5.425515,
+    "ratio_min": 0.99911,
+    "ratio_max": 1.010683,
+    "ratio_median": 0.999875,
+    "resid_sd": 1.926015
+   },
+   "FFF": {
+    "n": 4,
+    "intercept": -1.726652,
+    "slope": 0.868589,
+    "r2": 0.999988,
+    "max_abs_error": 0.632163,
+    "ratio_min": 0.864902,
+    "ratio_max": 0.867241,
+    "ratio_median": 0.865835,
+    "resid_sd": 0.635938
+   }
+  },
+  "w_africa": {
+   "route": "w_africa",
+   "all": {
+    "n": 15,
+    "intercept": 705.581297,
+    "slope": 0.568738,
+    "r2": 0.142601,
+    "max_abs_error": 388.802479,
+    "formula_holds": false
+   },
+   "BAF": {
+    "n": 11,
+    "intercept": 3.070964,
+    "slope": 1.946262,
+    "r2": 0.998906,
+    "max_abs_error": 10.617537,
+    "ratio_min": 1.949321,
+    "ratio_max": 1.970923,
+    "ratio_median": 1.949846,
+    "resid_sd": 3.721609
+   },
+   "FFF": {
+    "n": 4,
+    "intercept": -1.231313,
+    "slope": 1.294264,
+    "r2": 0.999996,
+    "max_abs_error": 0.586616,
+    "ratio_min": 1.291648,
+    "ratio_max": 1.29347,
+    "ratio_median": 1.292212,
+    "resid_sd": 0.538108
+   }
+  },
+  "e_africa": {
+   "route": "e_africa",
+   "all": {
+    "n": 15,
+    "intercept": 430.746013,
+    "slope": 0.131545,
+    "r2": 0.023301,
+    "max_abs_error": 237.388842,
+    "formula_holds": false
+   },
+   "BAF": {
+    "n": 11,
+    "intercept": 1.50164,
+    "slope": 0.973191,
+    "r2": 0.99889,
+    "max_abs_error": 5.309281,
+    "ratio_min": 0.974278,
+    "ratio_max": 0.985461,
+    "ratio_median": 0.974923,
+    "resid_sd": 1.875285
+   },
+   "FFF": {
+    "n": 4,
+    "intercept": -0.81406,
+    "slope": 0.574492,
+    "r2": 0.999988,
+    "max_abs_error": 0.458365,
+    "ratio_min": 0.572798,
+    "ratio_max": 0.574054,
+    "ratio_median": 0.573078,
+    "resid_sd": 0.424428
+   }
+  }
+ },
+ "q2_crude_proxy": {
+  "fit_n": 13,
+  "test_n": 3,
+  "intercept": -55.240486,
+  "slope": 7.932061,
+  "fit_r2": 0.966117,
+  "fit_resid_sd": 13.564639,
+  "fit_max_abs_pct_error": 0.050508,
+  "test_mape": 0.058852,
+  "verdict": "usable",
+  "test_rows": [
+   {
+    "effective_date": "2026-07-01",
+    "brent_window_avg": 101.3803,
+    "vlsfo_actual": 774.65,
+    "vlsfo_predicted": 748.91,
+    "abs_pct_error": 0.0332
+   },
+   {
+    "effective_date": "2026-10-01",
+    "brent_window_avg": 89.7098,
+    "vlsfo_actual": 752.19,
+    "vlsfo_predicted": 656.34,
+    "abs_pct_error": 0.1274
+   },
+   {
+    "effective_date": "2027-01-01",
+    "brent_window_avg": 110.9328,
+    "vlsfo_actual": 811.77,
+    "vlsfo_predicted": 824.69,
+    "abs_pct_error": 0.0159
+   }
+  ],
+  "fit_window": [
+   "2023-01-01",
+   "2026-04-01"
+  ]
+ },
+ "q3_fuel_share_gulf": [
+  {
+   "month": "April 2026",
+   "all_in_rate": 6216,
+   "rate_2025_avg": 734,
+   "jump": 5482,
+   "fuel_charge_in_force": 97.0,
+   "ebs_in_force": 200.0,
+   "fuel_charge_2025_avg": 124.25,
+   "fuel_part_of_jump": 172.75,
+   "fuel_share": 0.031512,
+   "fuel_share_sensitivity": {
+    "registered": 0.031512,
+    "f4r_formula_instead_of_intra_gulf": 0.030658,
+    "long_haul_ebs_400": 0.067995
+   },
+   "max_fuel_share_any_variant": 0.067995,
+   "non_fuel_emergency_in_force": 3000.0,
+   "emergency_share_of_jump": 0.547246,
+   "rest_of_jump_market": 2309.25,
+   "verdict": "freight-market shock",
+   "caveat": "Drewry calls its CFRI rates all-in spot rates but does not publish what the all-in figure contains"
+  },
+  {
+   "month": "June 2026",
+   "all_in_rate": 5609,
+   "rate_2025_avg": 734,
+   "jump": 4875,
+   "fuel_charge_in_force": 97.0,
+   "ebs_in_force": 200.0,
+   "fuel_charge_2025_avg": 124.25,
+   "fuel_part_of_jump": 172.75,
+   "fuel_share": 0.035436,
+   "fuel_share_sensitivity": {
+    "registered": 0.035436,
+    "f4r_formula_instead_of_intra_gulf": 0.034475,
+    "long_haul_ebs_400": 0.076462
+   },
+   "max_fuel_share_any_variant": 0.076462,
+   "non_fuel_emergency_in_force": 3000.0,
+   "emergency_share_of_jump": 0.615385,
+   "rest_of_jump_market": 1702.25,
+   "verdict": "freight-market shock",
+   "caveat": "Drewry calls its CFRI rates all-in spot rates but does not publish what the all-in figure contains"
+  }
+ ],
+ "q4_hedge": {
+  "gulf": {
+   "registered": {
+    "route": "gulf",
+    "n_changes": 13,
+    "exclude_regime_switch": false,
+    "hedge_ratio_usd_per_container_per_usd_bbl": 1.677323,
+    "ratio_90": [
+     0.805324,
+     2.073452
+    ],
+    "effectiveness_r2": 0.835052,
+    "effectiveness_90": [
+     0.446876,
+     0.969692
+    ],
+    "verdict": "removes most of the swing",
+    "small_sample": false
+   },
+   "without_method_change": {
+    "route": "gulf",
+    "n_changes": 12,
+    "exclude_regime_switch": true,
+    "hedge_ratio_usd_per_container_per_usd_bbl": 1.678713,
+    "ratio_90": [
+     0.782247,
+     2.078015
+    ],
+    "effectiveness_r2": 0.835168,
+    "effectiveness_90": [
+     0.428527,
+     0.966517
+    ],
+    "verdict": "removes most of the swing",
+    "small_sample": false
+   }
+  },
+  "us": {
+   "registered": {
+    "route": "us",
+    "n_changes": 13,
+    "exclude_regime_switch": false,
+    "hedge_ratio_usd_per_container_per_usd_bbl": 8.214941,
+    "ratio_90": [
+     3.703544,
+     9.908341
+    ],
+    "effectiveness_r2": 0.796074,
+    "effectiveness_90": [
+     0.150088,
+     0.950642
+    ],
+    "verdict": "leaves a large part of the swing",
+    "small_sample": false
+   },
+   "without_method_change": {
+    "route": "us",
+    "n_changes": 12,
+    "exclude_regime_switch": true,
+    "hedge_ratio_usd_per_container_per_usd_bbl": 8.074805,
+    "ratio_90": [
+     4.34319,
+     9.662054
+    ],
+    "effectiveness_r2": 0.880526,
+    "effectiveness_90": [
+     0.577429,
+     0.9744
+    ],
+    "verdict": "removes most of the swing",
+    "small_sample": false
+   }
+  },
+  "europe_n": {
+   "registered": {
+    "route": "europe_n",
+    "n_changes": 13,
+    "exclude_regime_switch": false,
+    "hedge_ratio_usd_per_container_per_usd_bbl": 4.790455,
+    "ratio_90": [
+     2.099322,
+     5.856648
+    ],
+    "effectiveness_r2": 0.808606,
+    "effectiveness_90": [
+     0.203878,
+     0.951442
+    ],
+    "verdict": "removes most of the swing",
+    "small_sample": false
+   },
+   "without_method_change": {
+    "route": "europe_n",
+    "n_changes": 12,
+    "exclude_regime_switch": true,
+    "hedge_ratio_usd_per_container_per_usd_bbl": 4.724976,
+    "ratio_90": [
+     2.311137,
+     5.74151
+    ],
+    "effectiveness_r2": 0.861374,
+    "effectiveness_90": [
+     0.536514,
+     0.972823
+    ],
+    "verdict": "removes most of the swing",
+    "small_sample": false
+   }
+  },
+  "med": {
+   "registered": {
+    "route": "med",
+    "n_changes": 13,
+    "exclude_regime_switch": false,
+    "hedge_ratio_usd_per_container_per_usd_bbl": 3.429703,
+    "ratio_90": [
+     0.855871,
+     4.288846
+    ],
+    "effectiveness_r2": 0.447377,
+    "effectiveness_90": [
+     0.031829,
+     0.938986
+    ],
+    "verdict": "leaves a large part of the swing",
+    "small_sample": false
+   },
+   "without_method_change": {
+    "route": "med",
+    "n_changes": 12,
+    "exclude_regime_switch": true,
+    "hedge_ratio_usd_per_container_per_usd_bbl": 3.256515,
+    "ratio_90": [
+     1.952379,
+     3.893584
+    ],
+    "effectiveness_r2": 0.868094,
+    "effectiveness_90": [
+     0.504627,
+     0.960293
+    ],
+    "verdict": "removes most of the swing",
+    "small_sample": false
+   }
+  },
+  "fareast": {
+   "registered": {
+    "route": "fareast",
+    "n_changes": 13,
+    "exclude_regime_switch": false,
+    "hedge_ratio_usd_per_container_per_usd_bbl": 5.974484,
+    "ratio_90": [
+     2.602632,
+     7.430084
+    ],
+    "effectiveness_r2": 0.829887,
+    "effectiveness_90": [
+     0.520757,
+     0.967219
+    ],
+    "verdict": "removes most of the swing",
+    "small_sample": false
+   },
+   "without_method_change": {
+    "route": "fareast",
+    "n_changes": 12,
+    "exclude_regime_switch": true,
+    "hedge_ratio_usd_per_container_per_usd_bbl": 6.004288,
+    "ratio_90": [
+     2.517773,
+     7.443015
+    ],
+    "effectiveness_r2": 0.838375,
+    "effectiveness_90": [
+     0.566699,
+     0.97035
+    ],
+    "verdict": "removes most of the swing",
+    "small_sample": false
+   }
+  },
+  "s_africa": {
+   "registered": {
+    "route": "s_africa",
+    "n_changes": 13,
+    "exclude_regime_switch": false,
+    "hedge_ratio_usd_per_container_per_usd_bbl": 6.353001,
+    "ratio_90": [
+     2.579444,
+     7.885592
+    ],
+    "effectiveness_r2": 0.800653,
+    "effectiveness_90": [
+     0.225013,
+     0.952839
+    ],
+    "verdict": "removes most of the swing",
+    "small_sample": false
+   },
+   "without_method_change": {
+    "route": "s_africa",
+    "n_changes": 12,
+    "exclude_regime_switch": true,
+    "hedge_ratio_usd_per_container_per_usd_bbl": 6.274711,
+    "ratio_90": [
+     2.794594,
+     7.73502
+    ],
+    "effectiveness_r2": 0.841327,
+    "effectiveness_90": [
+     0.510084,
+     0.971106
+    ],
+    "verdict": "removes most of the swing",
+    "small_sample": false
+   }
+  },
+  "w_africa": {
+   "registered": {
+    "route": "w_africa",
+    "n_changes": 13,
+    "exclude_regime_switch": false,
+    "hedge_ratio_usd_per_container_per_usd_bbl": 10.062794,
+    "ratio_90": [
+     3.163835,
+     12.60424
+    ],
+    "effectiveness_r2": 0.618604,
+    "effectiveness_90": [
+     0.046788,
+     0.932243
+    ],
+    "verdict": "leaves a large part of the swing",
+    "small_sample": false
+   },
+   "without_method_change": {
+    "route": "w_africa",
+    "n_changes": 12,
+    "exclude_regime_switch": true,
+    "hedge_ratio_usd_per_container_per_usd_bbl": 9.744798,
+    "ratio_90": [
+     4.541411,
+     12.065924
+    ],
+    "effectiveness_r2": 0.833949,
+    "effectiveness_90": [
+     0.434145,
+     0.964602
+    ],
+    "verdict": "removes most of the swing",
+    "small_sample": false
+   }
+  },
+  "e_africa": {
+   "registered": {
+    "route": "e_africa",
+    "n_changes": 13,
+    "exclude_regime_switch": false,
+    "hedge_ratio_usd_per_container_per_usd_bbl": 4.622785,
+    "ratio_90": [
+     1.147713,
+     5.861025
+    ],
+    "effectiveness_r2": 0.522642,
+    "effectiveness_90": [
+     0.032144,
+     0.926851
+    ],
+    "verdict": "leaves a large part of the swing",
+    "small_sample": false
+   },
+   "without_method_change": {
+    "route": "e_africa",
+    "n_changes": 12,
+    "exclude_regime_switch": true,
+    "hedge_ratio_usd_per_container_per_usd_bbl": 4.433092,
+    "ratio_90": [
+     2.129563,
+     5.482224
+    ],
+    "effectiveness_r2": 0.830008,
+    "effectiveness_90": [
+     0.41699,
+     0.959847
+    ],
+    "verdict": "removes most of the swing",
+    "small_sample": false
+   }
+  }
+ },
+ "q5_fuel_factor_vs_distance": {
+  "notice_effective": "2025-10-01",
+  "vlsfo_usd_t": 509.82,
+  "n": 12,
+  "intercept_t": 0.328609,
+  "slope_t_per_1000nm": 0.136715,
+  "r2": 0.568843,
+  "verdict": "partly tracks distance",
+  "around_africa": {
+   "slope_t_per_1000nm": 0.059239,
+   "r2": 0.184981
+  },
+  "median_t_per_40ft_per_1000nm": 0.165139,
+  "range_t_per_40ft_per_1000nm": [
+   0.117099,
+   0.392153
+  ]
+ },
+ "q6_fuel_estimators": {
+  "mean_ape": {
+   "M0_line": 0.395058,
+   "M1_per_mile_through_zero": 0.26215,
+   "M2_median_per_mile": 0.210398,
+   "M3_power_curve": 0.352601,
+   "M4_nearest_trade": 0.374732
+  },
+  "median_ape": {
+   "M0_line": 0.311115,
+   "M1_per_mile_through_zero": 0.198259,
+   "M2_median_per_mile": 0.125258,
+   "M3_power_curve": 0.250942,
+   "M4_nearest_trade": 0.200263
+  },
+  "gulf_ape": {
+   "M0_line": 1.74666,
+   "M1_per_mile_through_zero": 0.062295,
+   "M2_median_per_mile": 0.152444,
+   "M3_power_curve": 1.220711,
+   "M4_nearest_trade": 1.023166
+  },
+  "best": "M2_median_per_mile",
+  "adopted": "M2_median_per_mile",
+  "adopted_mean_ape": 0.210398,
+  "adopted_fit": {
+   "intercept_t": 0.0,
+   "per_1000nm_t": 0.165139
+  },
+  "n": 12
+ },
+ "q7_maersk_forecast": {
+  "n_common": 7,
+  "common_quarters": [
+   "2025Q1",
+   "2026Q3"
+  ],
+  "mae_usd_m": {
+   "unit_economics": 760.231556,
+   "naive_last_quarter": 771.714286,
+   "same_quarter_last_year": 1194.857143
+  },
+  "n_long": 10,
+  "mae_long_usd_m": {
+   "unit_economics": 977.997371,
+   "naive_last_quarter": 962.9
+  },
+  "beats_baselines": false,
+  "small_sample": true,
+  "verdict": "does not beat both baselines by 10%",
+  "sensitivities": {
+   "basis_quarter": "2026Q3",
+   "model_usd_bn": {
+    "freight_rate": 0.325646,
+    "volume": 0.227448,
+    "bunker_price_gross": 0.2512
+   },
+   "guidance_usd_bn": {
+    "freight_rate": 0.3,
+    "volume": 0.02,
+    "bunker_price": 0.1
+   },
+   "implied_fuel_fee_coverage": 0.601911,
+   "guidance_source": "https://www.maersk.com/news/articles/2026/11/05/maersk-higher-earnings-raises-full-year-guidance"
+  }
+ },
+ "sea_distance_check": {
+  "n": 8,
+  "within_5pct": 5,
+  "median_gap_pct": 4.475,
+  "rows": [
+   {
+    "from": "Bombay",
+    "to": "Singapore",
+    "pub151_nm": 2441,
+    "network_nm": 2557.0,
+    "gap_pct": 4.75,
+    "snap_nm": 5.1,
+    "over_5pct": false
+   },
+   {
+    "from": "Bombay",
+    "to": "Port Said",
+    "pub151_nm": 3046,
+    "network_nm": 3075.1,
+    "gap_pct": 0.96,
+    "snap_nm": 7.1,
+    "over_5pct": false
+   },
+   {
+    "from": "Bombay",
+    "to": "Selat Sunda",
+    "pub151_nm": 2664,
+    "network_nm": 2775.1,
+    "gap_pct": 4.17,
+    "snap_nm": 23.4,
+    "over_5pct": false
+   },
+   {
+    "from": "Bombay",
+    "to": "Cape Leeuwin",
+    "pub151_nm": 4059,
+    "network_nm": 4282.7,
+    "gap_pct": 5.51,
+    "snap_nm": 1.6,
+    "over_5pct": true
+   },
+   {
+    "from": "Bombay",
+    "to": "Cape of Good Hope",
+    "pub151_nm": 4554,
+    "network_nm": 4797.3,
+    "gap_pct": 5.34,
+    "snap_nm": 29.6,
+    "over_5pct": true
+   },
+   {
+    "from": "Bombay",
+    "to": "Aden",
+    "pub151_nm": 1657,
+    "network_nm": 1726.7,
+    "gap_pct": 4.2,
+    "snap_nm": 2.8,
+    "over_5pct": false
+   },
+   {
+    "from": "Bombay",
+    "to": "Abadan",
+    "pub151_nm": 1357,
+    "network_nm": 1593.2,
+    "gap_pct": 17.4,
+    "snap_nm": 13.6,
+    "over_5pct": true
+   },
+   {
+    "from": "Bombay",
+    "to": "Al Basrah",
+    "pub151_nm": 1594,
+    "network_nm": 1617.9,
+    "gap_pct": 1.5,
+    "snap_nm": 1.8,
+    "over_5pct": false
+   }
+  ]
+ },
+ "places": {
+  "n": 28,
+  "wikidata": 26,
+  "max_gap_km_vs_unlocode": 15.1
+ },
+ "worked_example": {
+  "inputs": {
+   "fob_per_carton": 12.342,
+   "price_per_carton_cif": 12.888412,
+   "cogs_per_carton": 10.86096,
+   "min_margin_per_carton": 0.644421,
+   "max_cartons": 1890,
+   "naive_volume_ratio": 2255,
+   "binding": "space",
+   "volume_used": 0.838,
+   "fuel_charge_2025_avg": 124.25
+  },
+  "naive_overstates_by": 0.193122,
+  "deal_today": {
+   "gulf": {
+    "spot_brent": 83.33,
+    "forward_brent": 80.769983,
+    "quarter_ahead": 1,
+    "expected_charge_at_forward": 129.354432,
+    "charge_p05": 98.62639,
+    "charge_p50": 134.97964,
+    "charge_p95": 181.007895,
+    "trader_min_price": 134.273098,
+    "supplier_max_price": 1705.46069,
+    "deal_zone_exists": true,
+    "margin_p05_unhedged": 1.451009,
+    "margin_p50_unhedged": 1.475363,
+    "supplier_wants_hedge": false,
+    "residual_sd_per_container": 2.98101,
+    "barrels_per_container": 1.742578,
+    "assumes": "non-fuel ocean cost back at the 2025 average base rate; forward Brent = latest EIA Brent spot x (WTI futures contract 4 / contract 1); illustrative supplier inputs",
+    "fuel_headroom_multiple": 13.184401
+   }
+  },
+  "spot_brent_date": "2026-12-15",
+  "wti_curve_c4_over_c1": 0.969279,
+  "lots": {
+   "gulf": {
+    "barrels_per_container": 1.742578,
+    "ICE Brent futures": {
+     "containers_per_quarter_for_one_lot": 573.862418
+    },
+    "MCX crude oil": {
+     "containers_per_quarter_for_one_lot": 57.386242
+    },
+    "MCX crude oil mini": {
+     "containers_per_quarter_for_one_lot": 5.738624
+    }
+   },
+   "us": {
+    "barrels_per_container": 8.553964,
+    "ICE Brent futures": {
+     "containers_per_quarter_for_one_lot": 116.904868
+    },
+    "MCX crude oil": {
+     "containers_per_quarter_for_one_lot": 11.690487
+    },
+    "MCX crude oil mini": {
+     "containers_per_quarter_for_one_lot": 1.169049
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cargospread: freight, fuel and margin terminal</title>
+<meta name="description" content="Cargospread: a terminal for what oil, freight and container fill do to an Indian exporter's margin, for the trader on the other side, and for the companies in between.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="term viz-root">
+
+<header class="topbar">
+  <div class="brand"><span class="logo">CARGOSPREAD</span><span class="mode" id="mode">loading</span></div>
+  <div class="cmd">
+    <span class="prompt">&gt;</span>
+    <input id="cmd" type="text" autocomplete="off" spellcheck="false" placeholder="Type a command, e.g. ROUTE nsa_nyc_b, OIL 95, FA MAERSK, DESK, HELP  then Enter (GO)" aria-label="Command line">
+    <span class="go">GO</span>
+    <ul class="suggest" id="suggest"></ul>
+  </div>
+  <div class="clock" id="clock"></div>
+</header>
+<nav class="fkeys" id="fkeys"></nav>
+
+<main class="workspace">
+
+<section class="panel" data-fn="HOME">
+  <div class="ph"><span class="code">HOME</span><h1 id="headline">Cargospread</h1></div>
+  <p class="lede" id="lede">Loading the numbers&hellip;</p>
+  <div class="tiles" id="homeTiles"></div>
+  <div class="cols2">
+    <div class="box"><h3>Functions</h3><table class="grid-t" id="homeFns"></table></div>
+    <div class="box"><h3>What this terminal is</h3>
+      <p>An Indian exporter that pays for the ship sees what oil, freight, emergency surcharges and a half-empty container do to its margin per carton. A trader sees the same risks as positions across oil, the rupee, freight and shipping shares, and as company forecasts built from unit economics. Every number traces to a source listed under SRC.</p>
+      <p class="muted" id="modeNote"></p>
+    </div>
+  </div>
+</section>
+
+<section class="panel" data-fn="MON">
+  <div class="ph"><span class="code">MON</span><h2>Market monitor</h2><span class="asof" id="monAsof"></span></div>
+  <div id="monBoard"></div>
+  <div id="monTable"></div>
+</section>
+
+<section class="panel" data-fn="BOX">
+  <div class="ph"><span class="code">BOX</span><h2>Carton fit</h2></div>
+  <p class="note">"Full" is not container volume divided by carton volume. Cartons sit in whole rows, may have to stay upright, can only be stacked so high, and the container has a weight limit. The count is the best of single-pattern and two-pattern layouts.</p>
+  <div class="grid inputs">
+    <label>Length, mm<input type="number" id="cl" min="50" step="5"></label>
+    <label>Width, mm<input type="number" id="cw" min="50" step="5"></label>
+    <label>Height, mm<input type="number" id="ch" min="50" step="5"></label>
+    <label>Gross kg per carton<input type="number" id="ckg" min="0.1" step="0.1"></label>
+    <label>Most cartons per stack<input type="number" id="clayers" min="0" step="1" placeholder="no limit"></label>
+    <label>Container<select id="box"></select></label>
+    <label class="check"><input type="checkbox" id="cup"> Must stay upright</label>
+  </div>
+  <div class="tiles" id="fitTiles"></div>
+</section>
+
+<section class="panel" data-fn="SHIP">
+  <div class="ph"><span class="code">SHIP</span><h2>Shipment margin</h2></div>
+  <p class="note">A container you book for yourself is charged per box, so every empty slot is paid for. The ocean cost splits into the fuel part (an oil hedge covers it), the non-fuel emergency part (it does not) and the rest.</p>
+  <div class="grid inputs">
+    <label>Route<select id="route"></select></label>
+    <label>Ocean cost<select id="preset"></select></label>
+    <label>All-in ocean rate per container, USD<input type="number" id="allin" min="0" step="10"></label>
+    <label>Of which fuel, USD<input type="number" id="fuel" min="0" step="1"></label>
+    <label>Of which non-fuel emergency, USD<input type="number" id="emerg" min="0" step="10"></label>
+    <label>Truck to port, USD per container<input type="number" id="truck" min="0" step="10"></label>
+    <label>Other origin charges, USD per container<input type="number" id="local" min="0" step="10"></label>
+    <label>Price per carton (CIF), USD<input type="number" id="price" min="0" step="0.01"></label>
+    <label>Cost of goods per carton, USD<input type="number" id="cogs" min="0" step="0.01"></label>
+    <label>Insurance, % of price<input type="number" id="ins" min="0" step="0.05"></label>
+    <label class="wide">How full: <span id="fillOut" class="mono"></span><input type="range" id="fill" min="10" max="100" step="1"></label>
+  </div>
+  <div class="tiles" id="shipTiles"></div>
+  <p class="callout" id="lclNote"></p>
+  <figure class="chart"><div id="chartFill"></div><figcaption id="capFill"></figcaption></figure>
+</section>
+
+<section class="panel" data-fn="ROUTE" id="s2b">
+  <div class="ph"><span class="code">ROUTE</span><h2>Route, leg by leg</h2></div>
+  <p class="note" id="routeIntro">Pick a start and up to four stops. Sea legs follow Eurostat's sea-lane network (checked against the US government's Distances Between Ports: median 4.5% longer); road legs use OpenStreetMap road distances where stored.</p>
+  <div class="presets" id="routePresets"></div>
+  <div class="grid inputs" id="legInputs"></div>
+  <div id="legTable"></div>
+  <div class="tiles" id="routeTiles"></div>
+  <p class="callout" id="routeNote"></p>
+  <h3 class="sub">Route library</h3>
+  <p class="note">An ID is from, to, then a letter: <span class="mono">a</span> shortest sea route, <span class="mono">b</span> around Africa, <span class="mono">c</span> through the Panama Canal, and for Jebel Ali the 2026 landbridge through Khor Fakkan. Click an ID to load it.</p>
+  <div class="grid inputs" id="libFilters"></div>
+  <div id="libTable" class="libwrap"></div>
+  <p><button type="button" class="btn" id="libDownload">Download routes (CSV)</button></p>
+</section>
+
+<section class="panel" data-fn="OIL">
+  <div class="ph"><span class="code">OIL</span><h2>When oil moves</h2></div>
+  <p class="note">Crude sets the price of ship fuel; Maersk turns ship fuel into a fixed charge per container each quarter, from a review window that ends five to seven weeks before the quarter starts.</p>
+  <div class="grid inputs"><label class="wide">Brent, USD a barrel: <span id="brentOut" class="mono"></span><input type="range" id="brent" min="40" max="160" step="1"></label></div>
+  <div class="tiles" id="oilTiles"></div>
+  <figure class="chart"><div id="chartOil"></div><figcaption id="capOil"></figcaption></figure>
+</section>
+
+<section class="panel" data-fn="HEDGE">
+  <div class="ph"><span class="code">HEDGE</span><h2>Fixed fuel charge: exporter and trader</h2></div>
+  <p class="note">The exporter wants next quarter's fuel charge fixed. A trader quotes a fixed price per container and covers it with oil futures. A deal exists when the trader's lowest fair price is below the exporter's highest sensible price.</p>
+  <div class="grid inputs">
+    <label>Containers per quarter<input type="number" id="nq" min="1" step="1"></label>
+    <label>Lowest margin you accept, USD per carton<input type="number" id="minm" min="0" step="0.01"></label>
+    <label>Quarter ahead<select id="qa"><option value="1">next quarter</option><option value="2">2 quarters</option><option value="3">3 quarters</option><option value="4">4 quarters</option></select></label>
+    <label>Fixed price agreed, USD per container<input type="number" id="fixed" min="0" step="1"></label>
+    <label class="wide">Trader covers with futures: <span id="hOut" class="mono"></span><input type="range" id="h" min="0" max="100" step="5"></label>
+  </div>
+  <div class="tiles" id="dealTiles"></div>
+  <p class="callout" id="lotNote"></p>
+  <figure class="chart"><div id="chartTrader"></div><figcaption id="capTrader"></figcaption></figure>
+</section>
+
+<section class="panel" data-fn="DESK">
+  <div class="ph"><span class="code">DESK</span><h2>Positions desk</h2><span class="asof" id="deskAsof"></span></div>
+  <p class="note" id="deskNote"></p>
+  <div id="deskPositions"></div>
+  <div class="tiles" id="deskTiles"></div>
+  <div class="cols2">
+    <figure class="chart"><div id="deskStress"></div><figcaption id="capStress"></figcaption></figure>
+    <figure class="chart"><div id="deskExposure"></div><figcaption>Net exposure by group, USD</figcaption></figure>
+  </div>
+  <figure class="chart" id="corrFig"><div id="deskCorr"></div><figcaption id="capCorr"></figcaption></figure>
+</section>
+
+<section class="panel" data-fn="FA">
+  <div class="ph"><span class="code">FA</span><h2>Company forecast from unit economics</h2></div>
+  <div class="presets" id="faCompanies"></div>
+  <div id="faBody"></div>
+</section>
+
+<section class="panel prose" data-fn="FIND">
+  <div class="ph"><span class="code">FIND</span><h2>What the data says</h2></div>
+  <div id="findings"></div>
+  <div class="figs">
+    <figure class="still"><img src="fig/01_where_the_jump_came_from.png" alt="Of the April 2026 rise in India to UAE container cost, fuel is a small sliver, the Hormuz emergency increase over half, the rest the freight market."></figure>
+    <figure class="still"><img src="fig/04_fuel_vs_distance.png" alt="Fuel charged per 40ft container against sea distance for 12 Maersk trades leaving India: a loose rising pattern."></figure>
+    <figure class="still"><img src="fig/03_crude_vs_ship_fuel.png" alt="Ship fuel price against Brent: pre-war quarters on a line, war quarters near it but one well above."></figure>
+    <figure class="still"><img src="fig/02_margin_by_fill.png" alt="Margin per carton against how full the container is, 2025 and April 2026."></figure>
+  </div>
+</section>
+
+<section class="panel prose" data-fn="SRC">
+  <div class="ph"><span class="code">SRC</span><h2>Sources, method and limits</h2></div>
+  <div class="cols2">
+    <div class="box"><h3>Sources</h3><ul class="sources" id="sources"></ul></div>
+    <div class="box"><h3>What it does not show</h3>
+      <ul>
+        <li>The exporter is made up: carton size, cost of goods, truck cost and insurance are illustrative. The export price per kg is the median for India's biscuit exports (HS 190531), derived from UN Comtrade.</li>
+        <li>Fuel charges are Maersk's published tariffs; other carriers price fuel their own way.</li>
+        <li>All-in rates are Drewry figures reported secondhand; India to the US has one dated point.</li>
+        <li>From 2026 Maersk no longer names the India to Gulf trade; the "Intra Gulf" line is used.</li>
+        <li>Oil scenarios replay 2010 to 2025; the 2026 war is outside that window.</li>
+        <li>The Maersk forecast has 7 shared quarters to test on; it is labelled small-sample.</li>
+        <li>Market data for the desk comes from Yahoo Finance and is used for private research only: it is never published.</li>
+        <li>Not advice.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">Made by Sanjana Maini. Every rule was fixed before its result; see PREREGISTRATION.md and DEVIATIONS.md in the code.</p>
+</section>
+
+</main>
+<footer class="status"><span id="statusLeft"></span><span id="statusRight">Enter = GO &middot; / focus command &middot; Esc clear &middot; Alt+1..0 functions</span></footer>
+</div>
+<div class="tip" id="tip" role="status" aria-live="polite"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

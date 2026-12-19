@@ -1,0 +1,9 @@
+from,to,pub151_nm,network_nm,gap_pct,snap_nm,over_5pct
+Bombay,Singapore,2441,2557.0,4.75,5.1,False
+Bombay,Port Said,3046,3075.1,0.96,7.1,False
+Bombay,Selat Sunda,2664,2775.1,4.17,23.4,False
+Bombay,Cape Leeuwin,4059,4282.7,5.51,1.6,True
+Bombay,Cape of Good Hope,4554,4797.3,5.34,29.6,True
+Bombay,Aden,1657,1726.7,4.2,2.8,False
+Bombay,Abadan,1357,1593.2,17.4,13.6,True
+Bombay,Al Basrah,1594,1617.9,1.5,1.8,False

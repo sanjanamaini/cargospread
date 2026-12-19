@@ -1,0 +1,6 @@
+{
+  "_source": "Maersk, 'Our fleet - equipment specifications, dry containers' (fleet sheet PDF): https://www.maersk.com/~/media_sc9/maersk/local-information/files/africa/madagascar/overview/container-type-and-sizes/dry-equipment-specifications.pdf (opened 2026-12-18). Maersk's FAQ https://www.maersk.com/support/faqs/cargo-weight-limit lists payloads 100 to 70 kg higher (28,300 / 28,870 / 28,690 kg); the lower fleet-sheet figures are used. Height is to the load line.",
+  "20DRY": {"name": "20ft dry", "length_mm": 5896, "width_mm": 2350, "height_mm": 2393, "payload_kg": 28200, "volume_m3": 33.0, "charge_key": "dry20"},
+  "40DRY": {"name": "40ft dry", "length_mm": 12032, "width_mm": 2350, "height_mm": 2393, "payload_kg": 28800, "volume_m3": 67.0, "charge_key": "dry40"},
+  "40HDRY": {"name": "40ft high cube", "length_mm": 12032, "width_mm": 2350, "height_mm": 2697, "payload_kg": 28620, "volume_m3": 76.0, "charge_key": "dry40"}
+}
