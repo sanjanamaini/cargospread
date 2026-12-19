@@ -11,7 +11,8 @@ code = lambda s: cells.append(nbf.v4.new_code_cell(s))
 md("""# Container fuel hedge: walkthrough
 
 What oil does to an Indian exporter's cost per carton, and what a fixed fuel price is worth to the exporter and to the trader who sells it. Every number below is recomputed from `data/processed/` and checked against `results/metrics.json`. Rules for each test: `PREREGISTRATION.md`.""")
-code("""import json, sys
+code("""from IPython.display import display
+import json, sys
 from pathlib import Path
 ROOT = Path.cwd().parent
 sys.path.insert(0, str(ROOT / "src"))
@@ -112,8 +113,16 @@ road[road["from"].isin(["INPNQ", "INTKD", "AEKLF"]) & road["to"].isin(["INNSA", 
 code("""pd.DataFrame({r: {"Q4 effectiveness": v["registered"]["effectiveness_r2"], "without the method change": v["without_method_change"]["effectiveness_r2"]}
               for r, v in M["q4_hedge"].items()}).T.round(3)""")
 
-md("""## 8. Figures""")
-code("""from IPython.display import Image, display
+md("""## 8. Q7: Maersk Ocean EBITDA from unit economics""")
+code("""from cargospread import company
+bt7, s7 = company.q7(M["q2_crude_proxy"])
+print(s7["mae_usd_m"], "->", s7["verdict"])
+assert s7["beats_baselines"] == M["q7_maersk_forecast"]["beats_baselines"]
+display(company.attribution().round(0))
+company.sensitivities()""")
+
+md("""## 9. Figures""")
+code("""from IPython.display import Image
 for name in ("01_where_the_jump_came_from.png", "02_margin_by_fill.png", "03_crude_vs_ship_fuel.png"):
     display(Image(filename=str(ROOT / "results/figures" / name), width=820))""")
 
