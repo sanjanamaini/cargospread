@@ -1,0 +1,5 @@
+route,period,maersk_trade,evidence_url,evidence
+gulf,2023-2025,Middle East to Middle East (F4R - MEA to MEA),https://www.maersk.com/news/articles/2026/03/16/strait-of-hormuz-closure-ecs-surcharge-overview,"Maersk lists 'IBS (India, Bangladesh, Sri Lanka, Nepal, Maldives) and Pakistan into Middle East Red Sea ports' and 'into Oman' under trade F4R"
+gulf,2026,Intra Gulf (assumed),https://www.maersk.com/news/articles/2026/03/01/fossil-fuel-fee-fff,"The 2026 Fossil Fuel Fee tables no longer name F4R; 'Intra Gulf' is the nearest line and is used as an assumption, checked against the F4R formula"
+us,2023-2025,Middle East/Indian Subcont. to North America (M3W - MEA to NAM),https://www.maersk.com/news/articles/2025/09/01/bunker-adjustment-factor,trade name includes the Indian Subcontinent
+us,2026,Middle East Asia to North America,https://www.maersk.com/news/articles/2026/03/01/fossil-fuel-fee-fff,"renamed line in the 2026 tables; continuity assumed"

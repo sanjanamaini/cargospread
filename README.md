@@ -18,7 +18,7 @@ Type a command and press Enter, or click a function key. HOME gives the headline
 
 ## The data
 
-The public build ships the tool, the code and the results. The datasets stay private by design: the route and road distance matrices, the price series, the carrier and company report tables, and every market price. The code that collects and processes them is here, but a full rebuild also needs four small hand-entered tables (route rates, 2026 surcharges, Maersk's guidance and the distance checkpoints), which are not shipped; `DATA.md` lists the source of each. The sources are Maersk's quarterly fuel-charge notices and 2026 surcharge notices, Maersk's quarterly figures, the US Energy Information Administration (Brent and WTI), Drewry rates as reported by Hellenic Shipping News, UN Comtrade (a derived export price only), Wikidata and the UN/LOCODE list (port coordinates), Eurostat's sea-lane network, OpenStreetMap road distances through OSRM, and the US government's Distances Between Ports for checking. `DATA.md` lists each one with its terms. Market prices for the desk come from Yahoo Finance for private research only; they are not in this repository and the public desk works on shocks you enter.
+The public build ships the tool, the code and the results. The datasets stay private by design: the route and road distance matrices, the price series, the carrier and company report tables, and every market price. The code rebuilds them from their public sources with `make data`. What does ship is `data/manual/`, five small tables of quoted public figures (the Drewry route rates, Maersk's 2026 surcharges and guidance, which Maersk trade covers which route, and the distances used for checking), each row with its source, so the main findings can be checked by hand. The sources are Maersk's quarterly fuel-charge notices and 2026 surcharge notices, Maersk's quarterly figures, the US Energy Information Administration (Brent and WTI), Drewry rates as reported by Hellenic Shipping News, UN Comtrade (a derived export price only), Wikidata and the UN/LOCODE list (port coordinates), Eurostat's sea-lane network, OpenStreetMap road distances through OSRM, and the US government's Distances Between Ports for checking. `DATA.md` lists each one with its terms. Market prices for the desk come from Yahoo Finance for private research only; they are not in this repository and the public desk works on shocks you enter.
 
 ## How it works
 
@@ -43,7 +43,7 @@ make test       # engine and privacy checks; tests that need the private data sk
 make open       # optional: fetch market prices from Yahoo Finance for your own research, then open the terminal
 ```
 
-`make data` and `make all` rebuild the datasets and every result. They stop with a message until the hand-entered tables are in `data/manual/`.
+To rebuild everything from the sources, run `make data` (about ten minutes, it downloads politely) and then `make all`. Live sources move on, so the latest oil price will differ from the published one; the findings should not.
 
 ## What is in here
 
@@ -51,6 +51,7 @@ make open       # optional: fetch market prices from Yahoo Finance for your own 
 src/cargospread/        fetch, parse, distances, engine (packing, model, fuel chain, hedge), company forecast, desk, analysis
 web/                    the terminal; engine.js mirrors the Python engine and parity.mjs checks it
 docs/                   the same terminal, served by GitHub Pages
+data/manual/            quoted public figures, each with its source
 results/                metrics.json, figures and result tables
 PREREGISTRATION.md      rules fixed before each result
 DEVIATIONS.md           what changed after, and why

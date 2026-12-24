@@ -1,0 +1,9 @@
+from_name,from_lat,from_lon,to_name,to_lat,to_lon,pub151_nm,note
+Bombay,18.93333,72.85,Singapore,1.26667,103.83333,2441,junction point
+Bombay,18.93333,72.85,Port Said,31.26667,32.31667,3046,junction point (Suez)
+Bombay,18.93333,72.85,Selat Sunda,-6.06667,105.83333,2664,junction point
+Bombay,18.93333,72.85,Cape Leeuwin,-34.53333,115.13333,4059,junction point
+Bombay,18.93333,72.85,Cape of Good Hope,-34.36667,18.38333,4554,junction point (via west of Madagascar)
+Bombay,18.93333,72.85,Aden,12.79444,44.98333,1657,port
+Bombay,18.93333,72.85,Abadan,30.33,48.275,1357,port
+Bombay,18.93333,72.85,Al Basrah,30.525,47.84167,1594,port

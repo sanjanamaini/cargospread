@@ -64,7 +64,7 @@ clean:
 	rm -rf results/tables/* results/figures/* results/metrics.json
 
 need-data:
-	@test -f data/processed/fuel_quarters.csv || (echo "The datasets are private and not in this repository. The terminal runs without them: make serve"; exit 1)
+	@test -f data/processed/fuel_quarters.csv || (echo "The datasets are not in this repository. Rebuild them with make data, or run the terminal without them: make serve"; exit 1)
 
 need-manual:
-	@test -f data/manual/freight_rates.csv || (echo "data/manual/ (hand-entered rates, surcharges, guidance and checkpoints) is not shipped. DATA.md lists each source; enter them to rebuild."; exit 1)
+	@test -f data/manual/freight_rates.csv || (echo "data/manual/ (quoted rates, surcharges, guidance and checkpoints) is missing; it ships with the repository."; exit 1)

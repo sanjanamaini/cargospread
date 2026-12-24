@@ -1,0 +1,4 @@
+factor,change,unit,effect_on_full_year_2026_ebit_usd_bn,note,source_url,opened
+freight_rate,100,USD/FFE,0.3,"Container freight rate +/- 100 USD/FFE",https://www.maersk.com/news/articles/2026/11/05/maersk-higher-earnings-raises-full-year-guidance,2026-12-19
+volume,100000,FFE,0.02,"Container freight volume +/- 100,000 FFE",https://www.maersk.com/news/articles/2026/11/05/maersk-higher-earnings-raises-full-year-guidance,2026-12-19
+bunker_price,100,USD/FOE tonne,0.1,"Bunker price (net of expected FFF coverage) +/- 100 USD/FOE tonne",https://www.maersk.com/news/articles/2026/11/05/maersk-higher-earnings-raises-full-year-guidance,2026-12-19
