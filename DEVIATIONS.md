@@ -31,3 +31,11 @@ UN Comtrade's licence restricts republishing its original records. The raw rows 
 - Kochi (INCOK) and Delhi ICD Tughlakabad (INTKD) have no Wikidata item carrying their UN/LOCODE, so their coordinates come from the UN/LOCODE list itself (marked "UN/LOCODE only" in data/processed/places.csv).
 - Airports are never used as places: Wikidata and UN/LOCODE now give the code CNSHA to Shanghai Hongqiao airport, so Shanghai's port is taken under its port code CNSHG (both sources agree within a few km). The registered destination (Shanghai) is unchanged.
 - Sydney resolves to a terminal inside Sydney Harbour, about 10 nautical miles from the Port Botany container terminal; kept, since the gap is small against a route of several thousand miles.
+
+## 2026-12-23: corrections after an audit
+
+- Q3 has two more sensitivity rows. The charge in force from April to June 2026 was set on fuel prices from before the war, so the share is also computed with the next quarter's charge (review window 11 February to 10 May 2026), alone and with the long-haul emergency surcharge. The registered figure and its verdict are unchanged; the largest share across all variants is now 9.2%.
+- The share of a fuel rise that Maersk's fuel fee passes on was given as 60%. Maersk rounds the guidance behind it to 0.1bn, so it is now given as a range, 40% to 80%.
+- Currency prices were dated in UTC, which moved some Monday prices to Sunday in summer. They are now dated in the exchange's own time zone, and the desk uses one calendar of weekdays on which at least half the instruments traded. The registered window (the last 500 trading days) had contained weekend rows and now contains none.
+- The 1-day change on the market monitor showed only the currency's move for shares priced in other currencies. It now compares each instrument's own last two closes.
+- The wording of PREREGISTRATION.md was edited in five places to remove references to people; no rule changed.

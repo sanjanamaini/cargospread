@@ -1,4 +1,4 @@
-"""Daily prices from Yahoo Finance, for Sanjana's own research only (her rule 2026-12-19).
+"""Daily prices from Yahoo Finance, for private research only.
 
 Stored in data/yahoo/ (git-ignored): never committed, never in public results.
 Run: python -m cargospread.yahoo
@@ -38,8 +38,10 @@ def chart(ticker, rng="10y"):
                      params={"range": rng, "interval": "1d"}, headers=UA, timeout=60)
     r.raise_for_status()
     res = r.json()["chart"]["result"][0]
-    s = pd.Series(res["indicators"]["quote"][0]["close"],
-                  index=pd.to_datetime(res["timestamp"], unit="s").normalize(), name=ticker, dtype=float)
+    # Date each bar in the exchange's own time zone: currency bars are stamped at London midnight, which is the
+    # day before in UTC during summer time and used to turn Mondays into Sundays.
+    stamps = pd.to_datetime(res["timestamp"], unit="s", utc=True).tz_convert(res["meta"]["exchangeTimezoneName"])
+    s = pd.Series(res["indicators"]["quote"][0]["close"], index=stamps.tz_localize(None).normalize(), name=ticker, dtype=float)
     return s[~s.index.duplicated(keep="last")].dropna(), res["meta"].get("currency")
 
 

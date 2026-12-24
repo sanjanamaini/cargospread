@@ -49,6 +49,8 @@ def q3_fuel_share(q1, rc):
     f4r = q1["gulf"]["BAF"]
     f4r_formula = f4r["intercept"] + f4r["slope"] * q2_2026_vlsfo
 
+    war_charge = g[g.effective_date == "2026-07-01"].dry40.iloc[0]  # review window 11 February to 10 May 2026
+
     def in_force(df, day, route, kind):
         m = df[(df.route == route) & (df.kind == kind) & (df.valid_from <= day)
                & (df.valid_to.isna() | (df.valid_to >= day))]
@@ -65,6 +67,9 @@ def q3_fuel_share(q1, rc):
             "registered": (charge + ebs) - fuel_2025,
             "f4r_formula_instead_of_intra_gulf": (f4r_formula + ebs) - fuel_2025,
             "long_haul_ebs_400": (charge + 400) - fuel_2025,
+            # the charge in force in April to June was set on fuel prices from before the war; the next one is not
+            "fuel_at_war_prices": (war_charge + ebs) - fuel_2025,
+            "fuel_at_war_prices_and_long_haul_ebs": (war_charge + 400) - fuel_2025,
         }
         share = {k: v / jump for k, v in variants.items()}
         reg = share["registered"]

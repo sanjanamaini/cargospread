@@ -324,9 +324,11 @@
    "fuel_share_sensitivity": {
     "registered": 0.031512,
     "f4r_formula_instead_of_intra_gulf": 0.030658,
-    "long_haul_ebs_400": 0.067995
+    "long_haul_ebs_400": 0.067995,
+    "fuel_at_war_prices": 0.045011,
+    "fuel_at_war_prices_and_long_haul_ebs": 0.081494
    },
-   "max_fuel_share_any_variant": 0.067995,
+   "max_fuel_share_any_variant": 0.081494,
    "non_fuel_emergency_in_force": 3000.0,
    "emergency_share_of_jump": 0.547246,
    "rest_of_jump_market": 2309.25,
@@ -346,9 +348,11 @@
    "fuel_share_sensitivity": {
     "registered": 0.035436,
     "f4r_formula_instead_of_intra_gulf": 0.034475,
-    "long_haul_ebs_400": 0.076462
+    "long_haul_ebs_400": 0.076462,
+    "fuel_at_war_prices": 0.050615,
+    "fuel_at_war_prices_and_long_haul_ebs": 0.091641
    },
-   "max_fuel_share_any_variant": 0.076462,
+   "max_fuel_share_any_variant": 0.091641,
    "non_fuel_emergency_in_force": 3000.0,
    "emergency_share_of_jump": 0.615385,
    "rest_of_jump_market": 1702.25,
@@ -727,6 +731,10 @@
     "bunker_price": 0.1
    },
    "implied_fuel_fee_coverage": 0.601911,
+   "implied_fuel_fee_coverage_range": [
+    0.402866,
+    0.800955
+   ],
    "guidance_source": "https://www.maersk.com/news/articles/2026/11/05/maersk-higher-earnings-raises-full-year-guidance"
   }
  },

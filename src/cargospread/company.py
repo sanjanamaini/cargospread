@@ -95,8 +95,12 @@ def sensitivities():
         "volume": 100 * (last.freight_rate * k - handling_per_ffe) / 1e6,                # USD bn per +100,000 FFE
         "bunker_price_gross": last.bunker_consumption_kt * 100 / 1000 / 1000,           # USD bn per +100 USD/t, no FFF
     }
-    implied_fff_coverage = 1 - g.loc["bunker_price", "effect_on_full_year_2026_ebit_usd_bn"] / model["bunker_price_gross"]
+    net = g.loc["bunker_price", "effect_on_full_year_2026_ebit_usd_bn"]
+    implied_fff_coverage = 1 - net / model["bunker_price_gross"]
+    # Maersk rounds the guidance to 0.1bn, so the true figure lies between 0.05bn and 0.15bn
+    coverage_range = [1 - (net + 0.05) / model["bunker_price_gross"], 1 - (net - 0.05) / model["bunker_price_gross"]]
     return {"basis_quarter": q.index[-1], "model_usd_bn": model,
             "guidance_usd_bn": g.effect_on_full_year_2026_ebit_usd_bn.to_dict(),
             "implied_fuel_fee_coverage": float(implied_fff_coverage),
+            "implied_fuel_fee_coverage_range": [float(x) for x in coverage_range],
             "guidance_source": g.source_url.iloc[0]}

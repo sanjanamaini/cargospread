@@ -1,6 +1,8 @@
-"""Her rule 2026-12-19: tool, code and results public; data and matrices private; Yahoo never published."""
+"""The tool, code and results are public; data and matrices are private; Yahoo prices are never published."""
 import json
 import subprocess
+
+import pytest
 
 from cargospread.paths import ROOT, WEB
 
@@ -18,6 +20,7 @@ def test_public_bundle_has_no_data_series_or_matrices():
     assert len(pub["multipliers"]) == 199  # percentiles, not simulated paths
 
 
+@pytest.mark.skipif(not (ROOT / ".git").exists(), reason="not a git checkout")
 def test_yahoo_and_desk_files_are_never_committed():
     for rel in ["data/yahoo/prices.csv", "web/desk.json"]:
         out = subprocess.run(["git", "check-ignore", rel], cwd=ROOT, capture_output=True, text=True)

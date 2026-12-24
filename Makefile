@@ -2,13 +2,13 @@
 PY := .venv/bin/python
 export PYTHONPATH := src
 
-.PHONY: all data desk maersk serve open setup fetch stage distances analysis figures web test notebook clean
+.PHONY: need-data need-manual all data desk maersk serve open setup fetch stage distances analysis figures web test notebook clean
 
 # from the committed data in data/processed/ and data/manual/
-all: analysis figures web test
+all: need-data analysis figures web test
 
 # re-download every source and rebuild data/processed/ (needs network)
-data: fetch stage distances maersk
+data: need-manual fetch stage distances maersk
 
 # market prices from Yahoo Finance for private research: stored in data/yahoo/ and web/desk.json, never committed
 desk:
@@ -25,7 +25,6 @@ open:
 # the terminal on http://127.0.0.1:8761, as it is
 serve:
 	cd web && python3 -m http.server 8761
-
 
 setup:
 	python3.12 -m venv .venv && $(PY) -m pip install -r requirements.txt
@@ -63,3 +62,9 @@ notebook:
 
 clean:
 	rm -rf results/tables/* results/figures/* results/metrics.json
+
+need-data:
+	@test -f data/processed/fuel_quarters.csv || (echo "The datasets are private and not in this repository. The terminal runs without them: make serve"; exit 1)
+
+need-manual:
+	@test -f data/manual/freight_rates.csv || (echo "data/manual/ (hand-entered rates, surcharges, guidance and checkpoints) is not shipped. DATA.md lists each source; enter them to rebuild."; exit 1)

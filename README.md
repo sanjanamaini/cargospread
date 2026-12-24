@@ -18,7 +18,7 @@ Type a command and press Enter, or click a function key. HOME gives the headline
 
 ## The data
 
-The public build ships the tool, the code and the results. The datasets stay private by design: the route and road distance matrices, the price series, the carrier and company report tables, and every market price. The code rebuilds them from their public sources with `make data`. The sources are Maersk's quarterly fuel-charge notices and 2026 surcharge notices, Maersk's quarterly figures, the US Energy Information Administration (Brent and WTI), Drewry rates as reported by Hellenic Shipping News, UN Comtrade (a derived export price only), Wikidata and the UN/LOCODE list (port coordinates), Eurostat's sea-lane network, OpenStreetMap road distances through OSRM, and the US government's Distances Between Ports for checking. `DATA.md` lists each one with its terms. Market prices for the desk come from Yahoo Finance for private research only; they are not in this repository and the public desk works on shocks you enter.
+The public build ships the tool, the code and the results. The datasets stay private by design: the route and road distance matrices, the price series, the carrier and company report tables, and every market price. The code that collects and processes them is here, but a full rebuild also needs four small hand-entered tables (route rates, 2026 surcharges, Maersk's guidance and the distance checkpoints), which are not shipped; `DATA.md` lists the source of each. The sources are Maersk's quarterly fuel-charge notices and 2026 surcharge notices, Maersk's quarterly figures, the US Energy Information Administration (Brent and WTI), Drewry rates as reported by Hellenic Shipping News, UN Comtrade (a derived export price only), Wikidata and the UN/LOCODE list (port coordinates), Eurostat's sea-lane network, OpenStreetMap road distances through OSRM, and the US government's Distances Between Ports for checking. `DATA.md` lists each one with its terms. Market prices for the desk come from Yahoo Finance for private research only; they are not in this repository and the public desk works on shocks you enter.
 
 ## How it works
 
@@ -26,25 +26,24 @@ The chain runs from crude oil to ship fuel to the fuel charge on one container, 
 
 ## What it found
 
-The 2026 jump was a freight-market shock: fuel explains 3.2% of the April rise on the India to UAE route. Crude stands in for ship fuel even in the war: a line fitted on 13 pre-war quarters predicted the 3 war quarters with a mean error of 5.9%. An oil hedge covers at least 80% of the swing in the fuel charge on 4 of the 8 routes, and the carrier rewriting its fuel formula in 2026 hurt the hedge more than oil did. For a route Maersk does not list, a median per-mile rate of 0.165 tonnes of fuel per 40ft per 1,000 nautical miles missed by 21% on average, against 40% for a straight line. A small exporter cannot trade the hedge itself: one 1,000-barrel Brent contract matches about 574 Gulf containers a quarter.
+The 2026 jump was a freight-market shock: fuel explains 3.2% of the April rise on the India to UAE route, and still under 10% when the fuel is priced at war levels and the highest emergency surcharge is applied. Crude stands in for ship fuel even in the war: a line fitted on 13 pre-war quarters predicted the 3 war quarters with a mean error of 5.9%. An oil hedge covers at least 80% of the swing in the fuel charge on 4 of the 8 routes, and the carrier rewriting its fuel formula in 2026 hurt the hedge more than oil did. For a route Maersk does not list, a median per-mile rate of 0.165 tonnes of fuel per 40ft per 1,000 nautical miles missed by 21% on average, against 40% for a straight line. A small exporter cannot trade the hedge itself: one 1,000-barrel Brent contract matches about 574 Gulf containers a quarter.
 
-Maersk's Ocean profit cannot be called a quarter ahead from unit economics alone: the forecast missed by $760 million on average against $772 million for simply repeating last quarter (7 quarters, a small sample), because freight rates drive it and nobody forecasts them. The same model reproduces Maersk's own freight-rate sensitivity (0.33bn per 100 USD/FFE against Maersk's 0.3bn), and Maersk's net bunker guidance implies its fuel fee passes about 60% of a fuel rise on to customers.
+Maersk's Ocean profit cannot be called a quarter ahead from unit economics alone: the forecast missed by $760 million on average against $772 million for simply repeating last quarter (7 quarters, a small sample), because freight rates drive it and nobody forecasts them. The same model reproduces Maersk's own freight-rate sensitivity (0.33bn per 100 USD/FFE against Maersk's 0.3bn), and Maersk's net bunker guidance implies its fuel fee passes between 40% and 80% of a fuel rise on to customers (the guidance is rounded, hence the width).
 
 ## What it does not show
 
-The exporter in the worked example is made up; its carton, costs and insurance are illustrative. The fuel charges are one carrier's tariffs. The all-in rates are secondhand Drewry figures, and India to the US has one dated point. The oil scenarios replay 2010 to 2025, so they show a normal-times spread. The Maersk backtest has 7 shared quarters. Nothing here is advice.
+The exporter in the worked example is made up; its carton, costs and insurance are illustrative. The fuel share compares one carrier's tariff with an average market rate. Maersk's fuel fee applies to its contracts of more than three months, while Drewry's figure is a spot average across carriers, and Drewry does not publish what its all-in rate contains. Maersk also folded its separate low-sulphur surcharge into the 2026 fee, so the 2025 baseline is slightly low. The Drewry figures are secondhand, and India to the US has one dated point. The oil scenarios replay 2010 to 2025, so they show a normal-times spread. The Maersk backtest has 7 shared quarters. Nothing here is advice.
 
 ## Run it
 
 ```bash
 make setup      # Python 3.12 virtual environment with pinned packages
-make data       # rebuild the private datasets from their public sources
-make all        # analyse, draw figures, export the terminal's data, run tests and the parity check
-make desk       # optional: market prices from Yahoo Finance for your own research (stays on your machine)
-make open       # refresh market prices if older than 6 hours, then open the terminal at http://127.0.0.1:8761
+make serve      # the terminal on the published results: http://127.0.0.1:8761
+make test       # engine and privacy checks; tests that need the private data skip
+make open       # optional: fetch market prices from Yahoo Finance for your own research, then open the terminal
 ```
 
-Without `make data` the terminal runs on the published results (`web/data.public.json`).
+`make data` and `make all` rebuild the datasets and every result. They stop with a message until the hand-entered tables are in `data/manual/`.
 
 ## What is in here
 

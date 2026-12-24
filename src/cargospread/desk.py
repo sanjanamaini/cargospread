@@ -20,22 +20,33 @@ STRESS = {
 VAR_DAYS = 500
 
 
-def usd_prices():
-    p = pd.read_csv(YAHOO_DIR / "prices.csv", index_col=0, parse_dates=True).sort_index().ffill(limit=3)
+def usd_series():
+    """Each instrument on its own trading days, in US dollars (the rupee row stays rupees per dollar)."""
+    p = pd.read_csv(YAHOO_DIR / "prices.csv", index_col=0, parse_dates=True).sort_index()
     out = {}
     for t, (_, _, fx) in INSTRUMENTS.items():
-        s = p[t]
-        if fx in ("DKK=X", "HKD=X", "INR=X") and t != "INR=X":
-            s = s / p[fx]
-        elif fx == "EURUSD=X":
-            s = s * p[fx]
-        out[t] = s
-    return pd.DataFrame(out).dropna(how="all")
+        s = p[t].dropna()
+        if fx and t != "INR=X":
+            rate = p[fx].ffill().reindex(s.index)
+            s = s * rate if fx == "EURUSD=X" else s / rate
+        out[t] = s.dropna()
+    return out
+
+
+def usd_prices():
+    """All instruments on one calendar: weekdays on which at least half of them traded.
+
+    A market that was shut keeps its last price for up to five days, so its move lands on the day it reopens."""
+    df = pd.DataFrame(usd_series()).sort_index()
+    listed = df.notna().cummax()
+    traded = df.notna().sum(axis=1) >= listed.sum(axis=1) / 2
+    return df.ffill(limit=5)[(df.index.dayofweek < 5) & traded]
 
 
 def main():
     meta = json.loads((YAHOO_DIR / "meta.json").read_text())
     px = usd_prices()
+    own_days = usd_series()
     rets = px.pct_change(fill_method=None)
     last = px.ffill().iloc[-1]
     end = px.index[-1]
@@ -50,8 +61,7 @@ def main():
     spark = px[px.index >= end - pd.Timedelta(days=365)].resample("W-FRI").last()
     for t, (name, group, _) in INSTRUMENTS.items():
         r1 = rets[t].dropna()
-        own = px[t].dropna()  # this instrument's own trading days (no carried-forward weekend rows)
-        own = own[own.diff().fillna(1) != 0] if len(own) > 2 else own
+        own = own_days[t]  # the 1-day change uses the instrument's own last two closes
         monitor.append({"ticker": t, "name": name, "group": group, "currency": meta["tickers"][t]["currency"],
                         "last_local": float(raw_last[t]), "last_usd": float(last[t]),
                         "d1": float(own.iloc[-1] / own.iloc[-2] - 1), "last_date": str(own.index[-1].date()), "m1": float(chg(30)[t]), "ytd": float((last / ytd_ref - 1)[t]),

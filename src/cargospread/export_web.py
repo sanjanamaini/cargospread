@@ -29,7 +29,7 @@ STUDY_ROUTES = {"AEJEA", "USNYC", "NLRTM", "ITGOA", "CNSHG", "ZADUR", "NGAPP", "
 
 
 def public_bundle(data, mult):
-    """Results-only bundle for the public site (her rule 2026-12-19: tool, code and results public; data private).
+    """Results-only bundle for the public site.
     Allowlist: config, fitted results, findings and the study's own route results. Dropped: every raw or processed
     series, the full route library, road and place matrices, surcharge and rate tables, and anything from Yahoo."""
     keep = ["generated", "containers", "routes", "example", "lots", "q5", "q6", "sea_check", "wti_curve_ratio",

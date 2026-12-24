@@ -1,4 +1,4 @@
-"""Road distances from OSRM (OpenStreetMap router run by FOSSGIS e.V.), approved by Sanjana on 2026-12-19.
+"""Road distances from OSRM (OpenStreetMap router run by FOSSGIS e.V.).
 
 Only the coordinates of the public places in data/processed/places.csv are sent: one table request for the
 Indian places and one for Khor Fakkan and Jebel Ali. Run: python -m cargospread.road  (writes data/processed/road_distances.csv)

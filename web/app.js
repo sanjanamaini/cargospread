@@ -1,7 +1,7 @@
 import * as E from "./engine.js";
 
 const $ = id => document.getElementById(id);
-// Full data in the private research build; the public build ships results only (her rule 2026-12-19)
+// Full data in the private research build; the public build ships results only 
 async function getJSON(u) { try { const r = await fetch(u); return r.ok ? await r.json() : null; } catch { return null; } }
 const D = (await getJSON("data.json")) || (await getJSON("data.public.json"));
 const DESK = await getJSON("desk.json");          // Yahoo-derived, local only, never published
@@ -215,7 +215,7 @@ function findings() {
   $("lede").textContent = `In ${a.month} the all-in rate from JNPT to Jebel Ali reached ${usd0(a.all_in_rate)} per 40ft container, ${usd0(a.jump)} above the 2025 average. Maersk's fuel charges explain ${usd0(a.fuel_part_of_jump)} of that rise; its Hormuz emergency increase alone was ${usd0(a.non_fuel_emergency_in_force)}. An oil hedge would have covered the small part.`;
   const max = q3.map(x => x.max_fuel_share_any_variant);
   $("findings").innerHTML = `
-  <p><b>The 2026 jump was a freight-market shock, not a fuel shock.</b> Fuel explains ${pct(a.fuel_share)} of the April 2026 rise and ${pct(j.fuel_share)} of the June rise (at most ${pct(Math.max(...max))} under either alternative assumption). The Hormuz emergency increase was ${pct(a.emergency_share_of_jump)} and ${pct(j.emergency_share_of_jump)} of those rises. The rule fixed before the analysis called anything below 25% a freight-market shock.</p>
+  <p><b>The 2026 jump was a freight-market shock, not a fuel shock.</b> Fuel explains ${pct(a.fuel_share)} of the April 2026 rise and ${pct(j.fuel_share)} of the June rise (at most ${pct(Math.max(...max))} under any alternative, including fuel priced at war levels). The Hormuz emergency increase was ${pct(a.emergency_share_of_jump)} and ${pct(j.emergency_share_of_jump)} of those rises. The rule fixed before the analysis called anything below 25% a freight-market shock.</p>
   <p><b>Crude oil is a fair stand-in for ship fuel.</b> Fitted on ${q2.fit_n} pre-war quarters (R squared ${q2.fit_r2.toFixed(2)}), the line predicted the ${q2.test_n} war quarters' ship-fuel price with a mean error of ${pct(q2.test_mape, 1)}. The worst miss was ${pct(Math.max(...q2.test_rows.map(r => r.abs_pct_error)))}, when ship fuel stayed scarce while crude dipped.</p>
   <p><b>Maersk's charge is nearly a formula, but the formula changed in 2026.</b> Before 2026 the US-route charge stayed between ${q1.us.BAF.ratio_min.toFixed(3)} and ${q1.us.BAF.ratio_max.toFixed(3)} dollars per 40ft for each dollar a tonne of ship fuel. The 2026 Fossil Fuel Fee blends two fuels with new factors, so one line across all notices misses by up to ${usd0(q1.us.all.max_abs_error)}; the tool uses the published charges and the 2026 method.</p>
   <p><b>An oil hedge tracks the fuel charge roughly, with wide uncertainty.</b> Across ${q4.gulf.registered.n_changes} quarter-to-quarter changes, Brent explains ${pct(q4.gulf.registered.effectiveness_r2)} of the swing in the Gulf charge (90% interval ${pct(q4.gulf.registered.effectiveness_90[0])} to ${pct(q4.gulf.registered.effectiveness_90[1])}) and ${pct(q4.us.registered.effectiveness_r2, 1)} on the US route, just under the 80% bar set in advance. Leaving out the quarter where Maersk changed method, the US figure is ${pct(q4.us.without_method_change.effectiveness_r2)}.</p>
@@ -454,7 +454,7 @@ function renderHome() {
     { label: "Fuel estimate for unlisted routes", value: `${pct(D.q6.adopted_mean_ape)} error`, sub: `median per-mile rate, left-out test (straight line: ${pct(D.q6.mean_ape.M0_line)})` },
     { label: "Maersk forecast from unit economics", value: q7.beats_baselines ? "beats baselines" : "no better than naive", sub: `error ${usd0(q7.mae_usd_m.unit_economics)}m vs ${usd0(q7.mae_usd_m.naive_last_quarter)}m (n ${q7.n_common}, small sample)` },
     { label: "Maersk freight-rate sensitivity", value: `${q7.sensitivities.model_usd_bn.freight_rate.toFixed(2)}bn`, sub: `per 100 USD/FFE; Maersk guides ${q7.sensitivities.guidance_usd_bn.freight_rate}bn` },
-    { label: "Fuel passed on by Maersk's fuel fee", value: pct(q7.sensitivities.implied_fuel_fee_coverage), sub: "implied by its own net-of-FFF guidance" },
+    { label: "Fuel passed on by Maersk's fuel fee", value: `${pct(q7.sensitivities.implied_fuel_fee_coverage_range[0])} to ${pct(q7.sensitivities.implied_fuel_fee_coverage_range[1])}`, sub: "implied by its own guidance, which is rounded to 0.1bn" },
   ]);
   $("homeFns").innerHTML = FNS.map(([c, d], i) => `<tr><td>F${i + 1} ${c}</td><td>${d}</td></tr>`).join("") +
     `<tr><td>ROUTE nsa_nyc_b</td><td>open a labelled route</td></tr><tr><td>OIL 110</td><td>set Brent and jump to OIL</td></tr><tr><td>BOX 400x300x250 7</td><td>set a carton</td></tr>`;
@@ -484,13 +484,13 @@ function renderMon() {
   if (!DESK) { $("monTable").innerHTML = `<p class="note">${PUBLIC ? "Live market prices (oil futures, the rupee, shipping and exporter shares) come from Yahoo Finance and stay in the private research build." : "Run make desk to load market prices (Yahoo Finance, private research only)."}</p>`; $("monAsof").textContent = ""; return; }
   $("monAsof").textContent = `prices ${DESK.as_of}, Yahoo Finance, private research only`;
   const groups = { oil: "Oil", fx: "Rupee", shipping: "Container lines", india_logistics: "India ports and logistics", india_exporter: "India exporters" };
-  let html = `<table class="mon"><tr><th>Name</th><th>Ticker</th><th>Last</th><th>CCY</th><th>1D</th><th>1M</th><th>YTD</th><th>1Y</th><th>Vol 1Y</th><th>52 weeks</th></tr>`;
+  let html = `<table class="mon"><tr><th>Name</th><th>Ticker</th><th>Last</th><th>CCY</th><th>Close of</th><th>1D</th><th>1M</th><th>YTD</th><th>1Y</th><th>Vol 1Y</th><th>52 weeks</th></tr>`;
   for (const [g, gl] of Object.entries(groups)) {
-    html += `<tr class="grp"><td colspan="10">${gl}</td></tr>`;
+    html += `<tr class="grp"><td colspan="11">${gl}</td></tr>`;
     for (const m of DESK.monitor.filter(x => x.group === g))
-      html += `<tr><td>${m.name}</td><td class="mono">${m.ticker}</td><td class="n">${m.last_local.toLocaleString("en-US", { maximumFractionDigits: 2 })}</td><td>${m.currency}</td>${chgCell(m.d1)}${chgCell(m.m1)}${chgCell(m.ytd)}${chgCell(m.y1)}<td class="n">${(m.vol_1y * 100).toFixed(0)}%</td><td>${spark(m.spark)}</td></tr>`;
+      html += `<tr><td>${m.name}</td><td class="mono">${m.ticker}</td><td class="n">${m.last_local.toLocaleString("en-US", { maximumFractionDigits: 2 })}</td><td>${m.currency}</td><td class="n">${m.last_date}</td>${chgCell(m.d1)}${chgCell(m.m1)}${chgCell(m.ytd)}${chgCell(m.y1)}<td class="n">${(m.vol_1y * 100).toFixed(0)}%</td><td>${spark(m.spark)}</td></tr>`;
   }
-  $("monTable").innerHTML = html + `</table><p class="note">Changes are in US dollars (local prices converted); the rupee row is rupees per dollar, so up means a weaker rupee.</p>`;
+  $("monTable").innerHTML = html + `</table><p class="note">Each 1-day change compares that instrument's own last two closes. Changes are in US dollars (local prices converted); the rupee row is rupees per dollar, so up means a weaker rupee.</p>`;
 }
 
 // ----- DESK -----
@@ -577,10 +577,17 @@ function renderDesk() {
   t.push({ label: "Gross exposure", value: usd0(Object.values(expo).reduce((s, v) => s + Math.abs(v), 0)), sub: "sum of absolute group exposures, USD" });
   tiles($("deskTiles"), t);
   barChart($("deskStress"), scen, "stress replay profit or loss, USD");
-  $("capStress").textContent = DESK ? "Each window replays every instrument's actual move between the two dates. Freight is marked only in the Hormuz window (Drewry: JNPT to Jebel Ali rose by " + usd0(hormuzFreight()) + " per 40ft by April 2026)." : "";
+  $("capStress").textContent = DESK ? "Each window replays every instrument's actual move between the two dates. Freight is marked only in the Hormuz window (Drewry: JNPT to Jebel Ali rose by " + usd0(hormuzFreight()) + " per 40ft by April 2026)." + missingNote() : "";
   barChart($("deskExposure"), Object.entries(expo).map(([g, v]) => [GROUP_LABEL[g] || g, v]), "net exposure, USD");
   if (DESK) heatmap($("deskCorr"), DESK.corr); else $("corrFig").style.display = "none";
   $("capCorr").textContent = DESK ? "Correlation of daily returns over the last two years (teal positive, warm negative, grey near zero)." : "";
+}
+
+// instruments that were not listed yet in a stress window count as zero there, so say so
+function missingNote() {
+  const held = desk.rows.filter(r => r.kind === "mkt").map(r => r.ticker), out = [];
+  for (const s of Object.values(DESK.stress)) { const m = held.filter(t => s.moves[t] == null); if (m.length) out.push(`${m.join(", ")} in the ${s.label}`); }
+  return out.length ? ` No price existed for ${out.join("; ")}, so it counts as zero there.` : "";
 }
 
 function barChart(el, rows, label) {
@@ -598,7 +605,7 @@ function barChart(el, rows, label) {
 }
 
 function heatmap(el, c) {
-  const n = c.tickers.length, cell = 30, m = { l: 110, t: 96 }, W = m.l + n * cell + 10, H = m.t + n * cell + 10;
+  const n = c.tickers.length, cell = 30, m = { l: 110, t: 96 }, W = m.l + n * cell + 70, H = m.t + n * cell + 10;
   const mix = (a, b, f) => a.map((x, i) => Math.round(x + (b[i] - x) * f));
   const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), grey = [40, 48, 54];
   const pos = hex(css("--s1")), neg = hex(css("--s2"));
@@ -635,7 +642,7 @@ function renderFA() {
         <tr><td>Freight rate +100 USD/FFE</td><td class="n">${sens.model_usd_bn.freight_rate.toFixed(2)}bn</td><td class="n">${sens.guidance_usd_bn.freight_rate}bn</td></tr>
         <tr><td>Volume +100,000 FFE</td><td class="n">${sens.model_usd_bn.volume.toFixed(2)}bn</td><td class="n">${sens.guidance_usd_bn.volume}bn</td></tr>
         <tr><td>Bunker +100 USD/tonne</td><td class="n">${sens.model_usd_bn.bunker_price_gross.toFixed(2)}bn gross</td><td class="n">${sens.guidance_usd_bn.bunker_price}bn net of fuel fee</td></tr></table>
-        <p class="note">The freight sensitivity matches. Volume does not: an extra container earns far less than the average one, which a unit-economics identity cannot see. Fuel: Maersk's net figure implies its fuel fee passes about ${pct(sens.implied_fuel_fee_coverage)} of a fuel rise to customers within the year.</p></div>
+        <p class="note">The freight sensitivity matches. Volume does not: an extra container earns far less than the average one, which a unit-economics identity cannot see. Fuel: Maersk's net figure implies its fuel fee passes between ${pct(sens.implied_fuel_fee_coverage_range[0])} and ${pct(sens.implied_fuel_fee_coverage_range[1])} of a fuel rise to customers; the range is wide because the guidance is rounded to 0.1bn.</p></div>
       <div class="box"><h3>Scenario: next quarter</h3><div class="grid inputs">
         <label>Freight rate, USD/FFE<input type="number" id="faRate" value="${Math.round(last.freight_rate)}" step="10"></label>
         <label>Volume, thousand FFE<input type="number" id="faVol" value="${Math.round(last.volume_kffe)}" step="10"></label>
