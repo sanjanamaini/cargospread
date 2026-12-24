@@ -2,7 +2,7 @@
 PY := .venv/bin/python
 export PYTHONPATH := src
 
-.PHONY: all data desk maersk serve open public setup fetch stage distances analysis figures web test notebook clean
+.PHONY: all data desk maersk serve open setup fetch stage distances analysis figures web test notebook clean
 
 # from the committed data in data/processed/ and data/manual/
 all: analysis figures web test
@@ -26,9 +26,6 @@ open:
 serve:
 	cd web && python3 -m http.server 8761
 
-# write the public repo (code, tool, results) next to this one, with privacy checks
-public:
-	$(PY) tools/export_public.py
 
 setup:
 	python3.12 -m venv .venv && $(PY) -m pip install -r requirements.txt
