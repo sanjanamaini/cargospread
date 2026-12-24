@@ -136,11 +136,13 @@ def fig_crude(m):
                marker="D", label=f"during the war ({len(test)} quarters, test)")
     for row in q2["test_rows"]:
         ax.annotate(f"{quarter_label(row['effective_date'])}: off by {row['abs_pct_error']:.0%}",
-                    (row["brent_window_avg"], row["vlsfo_actual"]), xytext=(8, -14 if row["abs_pct_error"] < 0.1 else 8),
+                    (row["brent_window_avg"], row["vlsfo_actual"]), xytext=(-9, 7) if row["brent_window_avg"] < 100 else (9, -14),
+                    ha="right" if row["brent_window_avg"] < 100 else "left",
                     textcoords="offset points", fontsize=9, color=WARM)
     ax.set_xlabel("Brent, average over Maersk's review window, USD a barrel")
     ax.set_ylabel("ship fuel VLSFO, USD a tonne")
     ax.legend(frameon=False, loc="upper left", fontsize=9.5)
+    ax.set_xlim(58, 126)  # room for the last label
     title(fig, f"Crude oil tracked ship fuel within {q2['test_mape']:.0%} on average through the war",
           f"Fit on {q2['fit_n']} pre-war quarters (R squared {q2['fit_r2']:.2f}); worst war quarter missed by "
           f"{max(r['abs_pct_error'] for r in q2['test_rows']):.0%}, when ship fuel stayed scarce as crude dipped.")

@@ -43,7 +43,7 @@ make test       # engine and privacy checks; tests that need the private data sk
 make open       # optional: fetch market prices from Yahoo Finance for your own research, then open the terminal
 ```
 
-To rebuild everything from the sources, run `make data` (about ten minutes, it downloads politely) and then `make all`. Live sources move on, so the latest oil price will differ from the published one; the findings should not.
+To rebuild everything from the sources, run `make data` (about five minutes; it downloads politely) and then `make all`. Live sources move on, so the latest oil price will differ from the published one; the findings should not.
 
 ## What is in here
 

@@ -68,3 +68,7 @@ need-data:
 
 need-manual:
 	@test -f data/manual/freight_rates.csv || (echo "data/manual/ (quoted rates, surcharges, guidance and checkpoints) is missing; it ships with the repository."; exit 1)
+
+# numbers quoted by the walkthrough guide (report/numbers.tex)
+guide-numbers:
+	$(PY) -m cargospread.texnumbers

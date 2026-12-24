@@ -39,3 +39,4 @@ UN Comtrade's licence restricts republishing its original records. The raw rows 
 - Currency prices were dated in UTC, which moved some Monday prices to Sunday in summer. They are now dated in the exchange's own time zone, and the desk uses one calendar of weekdays on which at least half the instruments traded. The registered window (the last 500 trading days) had contained weekend rows and now contains none.
 - The 1-day change on the market monitor showed only the currency's move for shares priced in other currencies. It now compares each instrument's own last two closes.
 - The wording of PREREGISTRATION.md was edited in five places to remove references to people; no rule changed.
+- The hand-entered tables of quoted public figures (`data/manual/`) now ship with the public code, each row with its source. A rebuild from the public sources in a clean copy on 2026-12-23 reproduced every finding; the only differences were values that depend on the latest oil price.
